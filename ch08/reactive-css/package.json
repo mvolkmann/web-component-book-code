@@ -1,23 +1,15 @@
 {
-  "name": "hello-world",
-  "type": "module",
+  "name": "reactive-css",
+  "type": "commonjs",
   "scripts": {
     "build": "vite build",
     "dev": "vite",
-    "preview": "vite preview",
-    "lint:js": "eslint . --ext .js,.ts",
-    "lint:styles": "stylelint \"**/*.{css,js,ts}\"",
-    "lint": "npm run lint:js && npm run lint:styles"
+    "preview": "vite preview"
   },
   "dependencies": {
-    "wrec": "0.43.3"
+    "@microsoft/fast-element": "^3.0.2"
   },
   "devDependencies": {
-    "@html-eslint/eslint-plugin": "^0.64.0",
-    "eslint": "^10.8.0",
-    "postcss-lit": "^1.4.1",
-    "stylelint": "^17.14.1",
-    "stylelint-config-standard": "^40.0.0",
     "vite": "^8.2.0"
   }
 }

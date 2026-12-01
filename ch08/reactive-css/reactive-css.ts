@@ -1,20 +1,31 @@
-import { css, html, Wrec } from "wrec";
+import { css, customElement, FASTElement, html, observable, ref } from "@microsoft/fast-element";
 
-class ReactiveCSS extends Wrec {
-  static properties = {
-    size: { type: Number, value: 18 },
-  };
+const template = html<ReactiveCSS>`
+  <input
+    type="range"
+    min="8"
+    max="64"
+    :value="${(x) => x.size}"
+    @input=${(x) => x.handleInput()}
+    ${ref("slider")}
+  />
+  <p style="--font-size: ${(x) => x.size}px">My size is reactive!</p>
+`;
 
-  static css = css`
+@customElement({
+  name: "reactive-css",
+  template,
+  styles: css`
     p {
-      font-size: this.size + "px";
+      font-size: var(--font-size);
     }
-  `;
+  `,
+})
+export class ReactiveCSS extends FASTElement {
+  @observable size: number = 18;
+  slider: HTMLInputElement;
 
-  static html = html`
-    <input type="range" min="8" max="64" value:input="this.size" />
-    <p>My size is reactive!</p>
-  `;
+  handleInput() {
+    this.size = Number(this.slider.value);
+  }
 }
-
-ReactiveCSS.define("reactive-css");

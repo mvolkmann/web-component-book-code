@@ -1,17 +1,17 @@
-import { css, html, Wrec } from "wrec";
+import { css, customElement, FASTElement, html } from "@microsoft/fast-element";
+import { myState } from "./my-state.js";
 
-class HelloWorld extends Wrec {
-  static properties = {
-    name: { type: String, value: "World" },
-  };
+const template = html<HelloWorld>`<p>Hello, ${x => x.name}!</p>`;
 
-  static css = css`
-    p {
-      color: blue;
-    }
-  `;
-
-  static html = html`<p>Hello, <span>this.name</span>!</p>`;
+@customElement({
+  name: "hello-world",
+  styles: css`
+    p { color: purple; }
+  }`,
+  template,
+})
+export class HelloWorld extends FASTElement {
+  get name() {
+    return myState.current.name;
+  }
 }
-
-HelloWorld.define("hello-world");

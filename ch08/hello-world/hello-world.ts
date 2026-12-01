@@ -1,19 +1,22 @@
-import { css, html, Wrec } from "wrec";
+import {
+  attr,
+  css,
+  customElement,
+  FASTElement,
+  html,
+} from "@microsoft/fast-element";
 
-class HelloWorld extends Wrec {
-  static properties = {
-    name: { type: String, value: "World" },
-  };
+const template = html<HelloWorld>`<p>Hello, ${x => x.name}!</p>`;
 
-  static css = css`
+@customElement({
+  name: "hello-world",
+  template,
+  styles: css`
     :host {
       color: blue;
     }
-  `;
-
-  static html = html`
-    <p>Hello, <span>this.name</span>!</p>
-  `;
+  `,
+})
+export class HelloWorld extends FASTElement {
+  @attr name: string = "World";
 }
-
-HelloWorld.define("hello-world");

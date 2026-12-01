@@ -1,7 +1,14 @@
-import { css, html, Wrec } from "wrec";
+import { css, customElement, FASTElement, html } from "@microsoft/fast-element";
 
-class GoogleButton extends Wrec {
-  static css = css`
+// x is set to a GoogleButton instance.
+const template = html<GoogleButton>`
+  <button type="button" @click=${(x) => x.handleClick()}>Google It</button>
+`;
+
+@customElement({
+  name: "google-button",
+  template,
+  styles: css`
     button {
       background-color: #4285f4; /* Google blue */
       border: none;
@@ -10,13 +17,10 @@ class GoogleButton extends Wrec {
       font-weight: bold;
       padding: 0.5rem;
     }
-  `;
-
-  static html = html` <button type="button" onClick="handleClick">Google It</button> `;
-
+  `,
+})
+export class GoogleButton extends FASTElement {
   handleClick() {
     window.open("https://google.com", "_blank", "noopener,noreferrer");
   }
 }
-
-GoogleButton.define("google-button");
